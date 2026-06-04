@@ -1,0 +1,37 @@
+<% content_for :title, "Split Menu" %>
+
+<section class="home-hero">
+  <div>
+    <p class="eyebrow">Split Menu</p>
+    <h1>Делим чек без неловкой математики</h1>
+    <p>Добавь людей, позиции меню и отметь в матрице, кто что ел.</p>
+  </div>
+
+  <%= link_to "Новый чек", new_bill_path, class: "primary-button hero-action" %>
+</section>
+
+<section class="list-section">
+  <div class="section-heading">
+    <h2>Последние чеки</h2>
+    <span><%= @bills.count %></span>
+  </div>
+
+  <% if @bills.any? %>
+    <div class="bill-list">
+      <% @bills.each do |bill| %>
+        <%= link_to bill, class: "bill-row" do %>
+          <span>
+            <strong><%= bill.name %></strong>
+            <small><%= l(bill.event_date) %></small>
+          </span>
+          <b><%= money(bill.grand_total) %></b>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <strong>Пока чеков нет</strong>
+      <p>Создай первый чек и начнём собирать MVP на настоящих данных.</p>
+    </div>
+  <% end %>
+</section>

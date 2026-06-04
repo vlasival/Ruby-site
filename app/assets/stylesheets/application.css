@@ -1,0 +1,507 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+:root {
+  --ink: #16131f;
+  --muted: #6e697b;
+  --paper: #fffaf2;
+  --surface: #ffffff;
+  --line: #ece5d8;
+  --raspberry: #ff4f86;
+  --teal: #00a896;
+  --yellow: #f9c74f;
+  --blue: #4361ee;
+  --shadow: 0 18px 42px rgba(22, 19, 31, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+input[type="submit"],
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  inline-size: min(100%, 480px);
+  min-block-size: 100vh;
+  margin: 0 auto;
+  padding: 18px 16px 36px;
+}
+
+.flash {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 2px solid rgba(0, 168, 150, 0.22);
+  border-radius: 8px;
+  background: #eafffb;
+  color: #00786c;
+  font-weight: 800;
+}
+
+.home-hero,
+.total-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--raspberry);
+  color: white;
+  box-shadow: var(--shadow);
+}
+
+.home-hero {
+  min-block-size: 270px;
+  flex-direction: column;
+}
+
+.home-hero h1,
+.total-hero h1,
+.page-panel h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.home-hero p,
+.total-hero p {
+  max-inline-size: 28rem;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.primary-button,
+.soft-button,
+.inline-form input[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: white;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.hero-action {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.soft-button {
+  min-block-size: 42px;
+  background: #f0ecff;
+  color: var(--blue);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 42px;
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.bill-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.page-panel,
+.list-section,
+.quick-forms,
+.bulk-panel,
+.matrix-section,
+.totals-panel {
+  margin-block-start: 18px;
+  padding: 18px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 12px 30px rgba(22, 19, 31, 0.08);
+}
+
+.page-panel .eyebrow {
+  color: var(--raspberry);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 14px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.bill-list,
+.totals-list {
+  display: grid;
+  gap: 10px;
+}
+
+.bill-row,
+.total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 12px;
+  border-block-end: 1px solid var(--line);
+}
+
+.bill-row:last-child,
+.total-row:last-child {
+  border-block-end: 0;
+}
+
+.bill-row span,
+.total-row span:not(.avatar) {
+  display: grid;
+  gap: 4px;
+}
+
+small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.empty-state {
+  padding: 18px;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  background: #fffdf8;
+}
+
+.empty-state p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.stack-form,
+.inline-form {
+  display: grid;
+  gap: 12px;
+}
+
+.stack-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+input,
+textarea {
+  inline-size: 100%;
+  min-block-size: 48px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf8;
+  color: var(--ink);
+  padding: 12px 14px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(0, 168, 150, 0.14);
+}
+
+.inline-form {
+  grid-template-columns: 1fr auto;
+}
+
+.item-form {
+  grid-template-columns: 1fr minmax(82px, 0.45fr) 72px auto;
+}
+
+.inline-form input[type="submit"] {
+  background: var(--teal);
+}
+
+.bulk-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.bulk-panel summary {
+  cursor: pointer;
+  padding: 16px 18px;
+  color: var(--blue);
+  font-weight: 900;
+}
+
+.compact-form {
+  padding: 0 18px 18px;
+}
+
+.people-strip {
+  display: flex;
+  gap: 10px;
+  margin-block-start: 18px;
+  overflow-x: auto;
+  padding-block-end: 4px;
+}
+
+.person-chip {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  min-block-size: 48px;
+  padding: 7px 10px 7px 7px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 10px 24px rgba(22, 19, 31, 0.08);
+}
+
+.person-chip > span,
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 50%;
+  background: var(--chip-color);
+  color: white;
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.person-chip strong {
+  max-inline-size: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff0f5;
+  color: var(--raspberry);
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.total-hero {
+  align-items: flex-start;
+  background: var(--ink);
+}
+
+.total-badge {
+  display: grid;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--yellow);
+  color: var(--ink);
+  text-align: right;
+}
+
+.total-badge span {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.total-badge strong {
+  font-size: 18px;
+}
+
+.matrix-scroll {
+  overflow-x: auto;
+  margin-inline: -18px;
+  padding-inline: 18px;
+}
+
+.split-matrix {
+  inline-size: 100%;
+  min-inline-size: 420px;
+  border-collapse: collapse;
+}
+
+.split-matrix th,
+.split-matrix td {
+  padding: 10px 8px;
+  border-block-end: 1px solid var(--line);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.split-matrix th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.split-matrix .item-head,
+.split-matrix .item-cell {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  inline-size: 170px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.item-cell {
+  display: grid;
+  gap: 4px;
+}
+
+.item-cell strong {
+  line-height: 1.2;
+}
+
+.item-cell span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.check-toggle {
+  inline-size: 34px;
+  block-size: 34px;
+  border: 2px solid #ded6ca;
+  border-radius: 50%;
+  background: #fffdf8;
+  cursor: pointer;
+}
+
+.check-toggle.active {
+  border-color: var(--teal);
+  background: var(--teal);
+  box-shadow: inset 0 0 0 8px white;
+}
+
+.warning {
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff4cc;
+  color: #6f5200;
+  font-weight: 850;
+}
+
+.total-row {
+  justify-content: start;
+}
+
+.total-row b {
+  margin-inline-start: auto;
+  font-size: 18px;
+}
+
+.error-box {
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff0f5;
+  color: #a3003c;
+}
+
+.error-box ul {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+}
+
+@media (max-width: 390px) {
+  .app-shell {
+    padding-inline: 12px;
+  }
+
+  .home-hero h1,
+  .total-hero h1,
+  .page-panel h1 {
+    font-size: 30px;
+  }
+
+  .total-hero {
+    flex-direction: column;
+  }
+
+  .total-badge {
+    inline-size: 100%;
+    text-align: left;
+  }
+
+  .inline-form,
+  .item-form {
+    grid-template-columns: 1fr;
+  }
+}

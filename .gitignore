@@ -1,0 +1,55 @@
+# Ruby / Bundler
+/.bundle/
+/vendor/bundle/
+
+# Local environment
+/.env
+/.env.*
+!/.env.example
+
+# Rails secrets
+/config/master.key
+/config/credentials/*.key
+
+# Logs and runtime files
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+/tmp/pids/*
+!/tmp/pids/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+
+# Local databases, uploaded files, and Active Storage blobs
+/storage/*
+!/storage/.keep
+*.sqlite3
+*.sqlite3-*
+
+# Generated assets and frontend dependencies
+/node_modules/
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/public/assets/
+/public/packs/
+/public/packs-test/
+
+# Test and coverage output
+/coverage/
+/tmp/screenshots/
+
+# Editor, OS, and tool noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+/.idea/
+/.vscode/
+
+# Deployment/runtime local state
+/.kamal/secrets.local
+/.kamal/hooks.local/
+
+# Docker local overrides
+/docker-compose.override.yml

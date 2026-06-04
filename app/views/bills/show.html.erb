@@ -1,0 +1,129 @@
+<% content_for :title, @bill.name %>
+
+<header class="bill-header">
+  <%= link_to "Все чеки", bills_path, class: "back-link" %>
+  <%= link_to "Настройки", edit_bill_path(@bill), class: "soft-button" %>
+</header>
+
+<section class="total-hero">
+  <div>
+    <p class="eyebrow"><%= l(@bill.event_date) %></p>
+    <h1><%= @bill.name %></h1>
+  </div>
+  <div class="total-badge">
+    <span>Итого</span>
+    <strong><%= money(@bill.grand_total) %></strong>
+  </div>
+</section>
+
+<section class="quick-forms">
+  <%= form_with model: [ @bill, @person ], class: "inline-form" do |form| %>
+    <%= form.text_field :name, placeholder: "Имя", required: true %>
+    <%= form.submit "+ человек" %>
+  <% end %>
+
+  <%= form_with model: [ @bill, @item ], class: "inline-form item-form" do |form| %>
+    <%= form.text_field :name, placeholder: "Позиция", required: true %>
+    <%= form.number_field :price, step: "0.01", min: 0, placeholder: "Цена", required: true %>
+    <%= form.number_field :quantity, min: 1, value: 1, aria: { label: "Количество" } %>
+    <%= form.submit "+ позиция" %>
+  <% end %>
+</section>
+
+<section class="bulk-panel">
+  <details>
+    <summary>Быстро добавить список</summary>
+    <%= form_with url: bulk_items_bill_path(@bill), method: :post, class: "stack-form compact-form" do |form| %>
+      <%= form.text_area :items_text, placeholder: "Паста 890\nЛимонад 350\nСалат 520", rows: 4 %>
+      <%= form.submit "Добавить строки", class: "soft-button" %>
+    <% end %>
+  </details>
+</section>
+
+<section class="people-strip" aria-label="Участники">
+  <% @bill.people.each do |person| %>
+    <div class="person-chip" style="--chip-color: <%= person.color %>">
+      <span><%= person.initials %></span>
+      <strong><%= person.name %></strong>
+      <%= button_to "x", bill_person_path(@bill, person), method: :delete, class: "mini-delete", form: { data: { turbo_confirm: "Удалить участника?" } } %>
+    </div>
+  <% end %>
+</section>
+
+<section class="matrix-section">
+  <div class="section-heading">
+    <h2>Кто что ел</h2>
+    <span><%= @bill.items.size %> поз.</span>
+  </div>
+
+  <% if @bill.people.empty? || @bill.items.empty? %>
+    <div class="empty-state">
+      <strong>Добавь людей и позиции</strong>
+      <p>Когда появятся хотя бы один человек и одна позиция, здесь будет матрица распределения.</p>
+    </div>
+  <% else %>
+    <div class="matrix-scroll">
+      <table class="split-matrix">
+        <thead>
+          <tr>
+            <th class="item-head">Позиция</th>
+            <% @bill.people.each do |person| %>
+              <th>
+                <span class="avatar" style="--chip-color: <%= person.color %>"><%= person.initials %></span>
+              </th>
+            <% end %>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @bill.items.each do |item| %>
+            <tr>
+              <td class="item-cell">
+                <strong><%= item.name %></strong>
+                <span><%= item.quantity %> x <%= money(item.price) %></span>
+              </td>
+
+              <% @bill.people.each do |person| %>
+                <td>
+                  <%= form_with url: toggle_share_bill_path(@bill), method: :post do |form| %>
+                    <%= form.hidden_field :item_id, value: item.id %>
+                    <%= form.hidden_field :person_id, value: person.id %>
+                    <%= form.button "", class: "check-toggle #{'active' if item.shared_with?(person)}", aria: { label: "#{person.name}: #{item.name}" } %>
+                  <% end %>
+                </td>
+              <% end %>
+
+              <td>
+                <%= button_to "x", bill_item_path(@bill, item), method: :delete, class: "mini-delete", form: { data: { turbo_confirm: "Удалить позицию?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</section>
+
+<section class="totals-panel">
+  <div class="section-heading">
+    <h2>Итоги</h2>
+    <span>Сервис: <%= money(@bill.service_amount) %></span>
+  </div>
+
+  <% if @bill.unassigned_items.any? %>
+    <p class="warning"><%= @bill.unassigned_items.count %> позиций пока ни на кого не назначены.</p>
+  <% end %>
+
+  <div class="totals-list">
+    <% @bill.totals.each do |person, total| %>
+      <div class="total-row">
+        <span class="avatar" style="--chip-color: <%= person.color %>"><%= person.initials %></span>
+        <span>
+          <strong><%= person.name %></strong>
+          <small><%= money(total[:base]) %> + <%= money(total[:service]) %></small>
+        </span>
+        <b><%= money(total[:total]) %></b>
+      </div>
+    <% end %>
+  </div>
+</section>

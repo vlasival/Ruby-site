@@ -1,0 +1,9 @@
+<% content_for :title, "Редактировать чек" %>
+
+<%= link_to "Назад", @bill, class: "back-link" %>
+
+<section class="page-panel">
+  <p class="eyebrow">Настройки</p>
+  <h1><%= @bill.name %></h1>
+  <%= render "form", bill: @bill %>
+</section>

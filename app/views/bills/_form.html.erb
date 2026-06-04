@@ -1,0 +1,29 @@
+<%= form_with model: bill, class: "stack-form" do |form| %>
+  <% if bill.errors.any? %>
+    <div class="error-box">
+      <strong>Проверь чек</strong>
+      <ul>
+        <% bill.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <label>
+    Название
+    <%= form.text_field :name, placeholder: "Ужин в Luna", required: true %>
+  </label>
+
+  <label>
+    Дата
+    <%= form.date_field :event_date, required: true %>
+  </label>
+
+  <label>
+    Сервис / чаевые
+    <%= form.number_field :service_amount, step: "0.01", min: 0, placeholder: "0.00" %>
+  </label>
+
+  <%= form.submit bill.new_record? ? "Создать чек" : "Сохранить", class: "primary-button" %>
+<% end %>
